@@ -18,34 +18,34 @@ lab:
 
 1. **[SQL データベースの作成]** ページに次の値を入力し、他のすべてのプロパティは既定の設定のままにします。
     - **サブスクリプション**:既定のサブスクリプションを使用（選択済み）
-    
+
     - **リソース グループ**: **RG1**（作成済みのリソースグループを選択）
-    
+
     - **データベース名**: **AdventureWorks**
-    
+
     - **サーバー**: **[新規作成]** をクリックし、以下の内容を入力します。入力完了後、OKをクリックして画面を戻します。
-    
+
       ・**サーバー名**: **sqlserver[アカウント名に含まれる8桁の数字]**
       　※Azure Portal右上に表示されるアカウント名を確認して置き換えてください（例：sqlserver12345678）
-    
+
       ・**場所**: **(US) West US 2**
-    
+
       ・**認証方法**: **SQL認証を使用する**
-    
+
       ・**サーバー管理者ログイン**: **sqluser**
-    
+
       ・**パスワード**: **Pa55w.rdabc123**
-    
+
       ・**パスワードの確認**: **Pa55w.rdabc123**
-    
+
     - **SQL エラスティック プールを使用しますか?**: **いいえ**
-    
+
     - **ワークロード環境**: **開発**
-    
+
     - **コンピューティングとストレージ**: **汎用目的 - サーバーレス**（既定）
-    
+
     - **バックアップ ストレージの冗長性**: **ローカル冗長バックアップ ストレージ**
-    
+
 1. **[SQL データベースの作成]** ページで、 **[次へ: ネットワーク]** を選択し、 **[ネットワーク]** ページの **[ネットワーク接続]** セクションで、接続方法を **[パブリック エンドポイント]** にします。 **[ファイアウォール規則]** セクションの両方のオプションに対して **[はい]** を選択すると、Azure サービスと現在のクライアント IP アドレスからデータベース サーバーへのアクセスが許可されます。
 
 1. **[次へ: セキュリティ]** を選択し、 **[Microsoft Defender for SQL を有効にする]** オプションを **[後で]** に設定します。
@@ -58,11 +58,11 @@ lab:
 
     ![[SQL Database] ページが表示されている Azure portal のスクリーンショット。](images//sql-database-portal.png)
 
-1. ページの左側のペインで、**[クエリ エディター (プレビュー)]** を選択し、 **[SQL認証]** を選択したサーバー用に指定した管理者のログインとパスワードを使用してサインインします。
-   
-                  "クライアント IP アドレスが許可されていないことを示すエラー メッセージが表示された場合は、メッセージの最後にある [Allowlist IP ...] (許可リスト IP...) リンクを選択してアクセスを許可し、もう一度サインインします (以前にご自身のコンピューターのクライアント IP アドレスをファイアウォール規則に追加していますが、ネットワーク構成によっては、クエリ エディターが異なるアドレスから接続されることがあります)。"
+1. ページの左側のペインで、**[クエリ エディター]** を選択し、 **[SQL認証]** を選択してからリソース作成時に設定した管理者のログインとパスワードを使用して **接続** します。
 
-1. 画面左側のExplorerにてAdventureWorks - SalesLT内にある **テーブル** フォルダーを展開し、データベース内のテーブルを表示します。
+          "クライアント IP アドレスが許可されていないことを示すエラー メッセージが表示された場合は、メッセージの最後にある [Allowlist IP ...] (許可リスト IP...) リンクを選択してアクセスを許可し、もう一度サインインします (以前にご自身のコンピューターのクライアント IP アドレスをファイアウォール規則に追加していますが、ネットワーク構成によっては、クエリ エディターが異なるアドレスから接続されることがあります)。"
+
+1. 画面左側のExplorer（エクスプローラー）にてAdventureWorks - SalesLT内にある **テーブル** フォルダーを展開し、データベース内のテーブルを表示します。
 
 1. **[新しいクエリ]** ボタンをクリックして、次の SQLを入力します。
 
@@ -72,23 +72,23 @@ lab:
 
 1. 入力範囲の上にある **[&#9655; Run(実行)]** をクリックして実行し、結果を表示します。**SalesLT.Product** テーブルにあるすべての行のすべての列が含まれています。
 
-    ![クエリ エディターにクエリの結果が表示されている Azure portal のスクリーンショット。](images//sql-query-results.png)
+     ![クエリ エディターにクエリの結果が表示されている Azure portal のスクリーンショット。](images//sql-query-results.png)
 
 1. SELECT ステートメントを次のSQLに置き換え、 **[&#9655; Run]** を選択して新しいクエリを実行し、結果を確認します (**ProductID**、**Name**、**ListPrice**、**ProductCategoryID** の各列のみが含まれます)。
 
-    ```sql
-    SELECT ProductID, Name, ListPrice, ProductCategoryID
-    FROM SalesLT.Product;
-    ```
+     ```sql
+     SELECT ProductID, Name, ListPrice, ProductCategoryID
+     FROM SalesLT.Product;
+     ```
 
 1. 次に、JOIN を使用して **SalesLT.ProductCategory** テーブルからカテゴリ名を取得する次のクエリを試してみましょう。
 
-    ```sql
-    SELECT p.ProductID, p.Name AS ProductName,
-            c.Name AS Category, p.ListPrice
-    FROM SalesLT.Product AS p
-    JOIN [SalesLT].[ProductCategory] AS c
-        ON p.ProductCategoryID = c.ProductCategoryID;
-    ```
+     ```sql
+     SELECT p.ProductID, p.Name AS ProductName,
+             c.Name AS Category, p.ListPrice
+     FROM SalesLT.Product AS p
+     JOIN [SalesLT].[ProductCategory] AS c
+         ON p.ProductCategoryID = c.ProductCategoryID;
+     ```
 
 1. クエリ エディター ペインを閉じると、編集内容が破棄されます。
